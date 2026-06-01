@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rathna Koushal Janamanchi — VLSI Design Engineer</title>
+<meta name="description" content="Portfolio of Rathna Koushal Janamanchi — VLSI Design Engineer. RTL-to-GDSII, SoC physical design, low-power IC design. 4 IEEE publications, 2 patents, Samsung Fellow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ece5d6;
+  --paper-2:#f6f1e6;
+  --card:#fffdf8;
+  --ink:#211c16;
+  --ink-soft:#514a3f;
+  --ink-dim:#978d7b;
+  --indigo:#74808f;
+  --violet:#4b5663;
+  --magenta:#cf9a2c;
+  --amber2:#e8bb45;
+  --teal:#b9892a;
+  --lime:#e8bb45;
+  --line:#ddd2bd;
+  --display:'Bricolage Grotesque',sans-serif;
+  --body:'DM Sans',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --maxw:1200px;
+  --shadow:0 18px 50px -18px rgba(60,52,40,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased}
+.bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:multiply;animation:float 18s ease-in-out infinite}
+.blob.b1{width:520px;height:520px;background:radial-gradient(circle,#9aa4b1,#74808f);top:-120px;right:-80px}
+.blob.b2{width:460px;height:460px;background:radial-gradient(circle,#e8c97a,#cf9a2c);bottom:-140px;left:-90px;animation-delay:-6s}
+.blob.b3{width:380px;height:380px;background:radial-gradient(circle,#a89a7e,#5c5341);top:40%;left:45%;animation-delay:-11s;opacity:.4}
+.blob.b4{width:340px;height:340px;background:radial-gradient(circle,#f0d488,#e8bb45);top:55%;right:-60px;animation-delay:-3s;opacity:.4}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.08)}66%{transform:translate(-30px,25px) scale(.95)}}
+#circuit{position:fixed;inset:0;z-index:0;opacity:.5;pointer-events:none}
+.grid-fx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(70,64,52,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(70,64,52,.05) 1px,transparent 1px);background-size:46px 46px}
+.wrap{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:60;background:linear-gradient(90deg,var(--indigo),var(--magenta),var(--amber2));box-shadow:0 0 12px rgba(176,131,40,.5)}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+.nav-inner{max-width:var(--maxw);margin:12px auto 0;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,253,247,.7);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px -12px rgba(70,64,52,.25)}
+nav.scrolled .nav-inner{background:rgba(255,253,247,.92)}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:800;letter-spacing:-.3px;font-size:16px}
+.brand .chip{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,var(--indigo),var(--magenta));box-shadow:0 6px 16px -4px rgba(176,131,40,.5)}
+.brand .chip::before{content:"";width:12px;height:12px;background:#fff;border-radius:3px}
+.brand .chip span{position:absolute;width:4px;height:4px;background:var(--amber2);border-radius:50%}
+.brand .chip span:nth-child(1){top:-3px;left:9px}.brand .chip span:nth-child(2){bottom:-3px;right:9px}
+.brand b{background:linear-gradient(90deg,var(--indigo),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:24px;font-family:var(--mono);font-size:13px}
+.nav-links a{color:var(--ink-soft);text-decoration:none;position:relative;transition:color .2s;padding:4px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--indigo),var(--magenta));transition:width .25s;border-radius:2px}
+.nav-links a:hover{color:var(--ink)}.nav-links a:hover::after{width:100%}
+.nav-cta{font-family:var(--mono);font-size:12.5px;background:linear-gradient(120deg,var(--ink),var(--violet));color:#fff;padding:9px 18px;border-radius:10px;text-decoration:none;transition:.25s;white-space:nowrap;box-shadow:0 8px 18px -6px rgba(70,64,52,.6)}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 24px -6px rgba(70,64,52,.7)}
+.menu-btn{display:none;background:none;border:none;color:var(--indigo);font-size:24px;cursor:pointer}
+header{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:120px;padding-bottom:60px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .85fr;gap:50px;align-items:center;width:100%}
+.pill{font-family:var(--mono);font-size:12.5px;letter-spacing:1px;text-transform:uppercase;display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);padding:8px 15px;border-radius:30px;color:var(--indigo);margin-bottom:24px;box-shadow:0 6px 16px -10px rgba(70,64,52,.5)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(116,128,143,.2);animation:beat 1.6s infinite}
+@keyframes beat{50%{box-shadow:0 0 0 7px rgba(116,128,143,0)}}
+.hero h1{font-family:var(--display);font-size:clamp(42px,6.6vw,84px);line-height:.98;font-weight:800;letter-spacing:-2px}
+.hero h1 .grad{background:linear-gradient(110deg,var(--ink),var(--indigo) 35%,var(--magenta) 70%,var(--amber2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .role{font-family:var(--mono);font-size:clamp(15px,2vw,20px);color:var(--magenta);margin-top:20px;min-height:30px;font-weight:500}
+.hero .role .cursor{color:var(--indigo);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{color:var(--ink-soft);max-width:540px;margin-top:22px;font-size:16.5px}
+.hero-cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:13.5px;padding:14px 26px;border-radius:12px;text-decoration:none;cursor:pointer;border:none;transition:.25s;display:inline-flex;align-items:center;gap:9px;font-weight:500}
+.btn-primary{background:linear-gradient(120deg,var(--ink),var(--violet));color:#fff;box-shadow:0 12px 26px -8px rgba(70,64,52,.65)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 32px -8px rgba(70,64,52,.75)}
+.btn-ghost{background:#fff;border:2px solid var(--ink);color:var(--ink);box-shadow:5px 5px 0 var(--magenta)}
+.btn-ghost:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--magenta)}
+.hero-stats{display:flex;gap:14px;margin-top:44px;flex-wrap:wrap}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;box-shadow:0 10px 26px -16px rgba(70,64,52,.4);min-width:104px}
+.stat .num{font-family:var(--display);font-size:30px;font-weight:800;line-height:1;background:linear-gradient(120deg,var(--indigo),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);letter-spacing:1px;text-transform:uppercase;margin-top:8px}
+.die-wrap{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:400px;margin:0 auto;width:100%}
+.die{width:86%;aspect-ratio:1;border-radius:22px;position:relative;background:linear-gradient(135deg,#fff,#f3ede0);border:2px solid #fff;box-shadow:0 30px 70px -20px rgba(70,64,52,.45),inset 0 0 0 1px rgba(70,64,52,.08);overflow:hidden}
+.die::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 20px,rgba(70,64,52,.06) 20px 21px),repeating-linear-gradient(90deg,transparent 0 20px,rgba(70,64,52,.06) 20px 21px)}
+.die .core{position:absolute;inset:25%;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--indigo),var(--magenta));box-shadow:0 14px 34px -8px rgba(176,131,40,.6);animation:pulse 3s ease-in-out infinite}
+.die .core::after{content:"RISC-V";font-family:var(--mono);font-size:13px;color:#fff;letter-spacing:1px;font-weight:600}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.die .pad{position:absolute;width:8px;height:8px;background:var(--amber2);border-radius:2px;box-shadow:0 0 6px rgba(200,150,45,.7)}
+.die .scan{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--teal),transparent);box-shadow:0 0 12px var(--teal);animation:scan 4s linear infinite;z-index:3}
+@keyframes scan{0%{top:-2%}100%{top:102%}}
+.die-rings{position:absolute;inset:-2%;border:2px dashed rgba(70,64,52,.25);border-radius:50%;animation:spin 24s linear infinite}
+.die-rings.r2{inset:-11%;border-color:rgba(176,131,40,.2);animation-duration:38s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.die-badge{position:absolute;font-family:var(--mono);font-size:11px;font-weight:600;padding:7px 12px;border-radius:30px;background:#fff;box-shadow:var(--shadow);z-index:4}
+.die-badge.t{top:6%;left:-4%;color:var(--indigo)}
+.die-badge.b{bottom:8%;right:-6%;color:var(--magenta)}
+section{padding:96px 0;position:relative}
+.sec-head{margin-bottom:50px;max-width:760px}
+.sec-kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:2px;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;color:var(--indigo);background:#fff;padding:6px 13px;border-radius:30px;border:1px solid var(--line)}
+.sec-kicker .idx{color:var(--magenta);font-weight:600}
+.sec-title{font-family:var(--display);font-size:clamp(32px,5vw,56px);font-weight:800;margin-top:16px;letter-spacing:-1.5px;line-height:1.02}
+.sec-title em{font-style:normal;background:linear-gradient(110deg,var(--indigo),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ask-btn{margin-top:18px;font-family:var(--mono);font-size:12px;background:linear-gradient(120deg,rgba(70,64,52,.1),rgba(176,131,40,.1));border:1px solid rgba(70,64,52,.25);color:var(--indigo);padding:9px 16px;border-radius:30px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.25s}
+.ask-btn:hover{background:linear-gradient(120deg,var(--ink),var(--violet));color:#fff;transform:translateY(-2px);box-shadow:0 10px 22px -8px rgba(70,64,52,.6)}
+.ask-btn svg{width:14px;height:14px}
+.reveal{opacity:0;transition:opacity .8s cubic-bezier(.16,.84,.3,1),transform .8s cubic-bezier(.16,.84,.3,1),filter .8s;will-change:transform,opacity}
+.reveal.up{transform:translateY(56px)}
+.reveal.left{transform:translateX(-70px)}
+.reveal.right{transform:translateX(70px)}
+.reveal.zoom{transform:scale(.8);filter:blur(4px)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}.d4{transition-delay:.28s}.d5{transition-delay:.35s}.d6{transition-delay:.42s}
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+.about-grid p{color:var(--ink-soft);font-size:16.5px;margin-bottom:16px}
+.about-grid p b{color:var(--ink);font-weight:700;background:linear-gradient(transparent 62%,rgba(200,150,45,.4) 0)}
+.about-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+.about-card h4{font-family:var(--mono);font-size:12px;letter-spacing:1.5px;color:var(--magenta);text-transform:uppercase;margin-bottom:14px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kv:last-child{border:none}.kv span{color:var(--ink-dim);font-family:var(--mono);font-size:12px}.kv b{color:var(--ink);font-weight:600;text-align:right}
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.skill-cat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:.3s;box-shadow:0 14px 36px -22px rgba(70,64,52,.5)}
+.skill-cat:hover{transform:translateY(-6px);box-shadow:0 26px 50px -22px rgba(70,64,52,.6)}
+.skill-cat h4{font-family:var(--display);font-size:19px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:11px}
+.skill-cat h4 .dot{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip-s{font-family:var(--mono);font-size:12px;padding:8px 13px;border-radius:9px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-soft);transition:.2s}
+.chip-s:hover{transform:translateY(-2px)}
+.timeline{position:relative;padding-left:38px}
+.timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(var(--indigo),var(--magenta),var(--amber2))}
+.tl-item{position:relative;margin-bottom:28px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 14px 34px -24px rgba(70,64,52,.5);transition:.3s}
+.tl-item:hover{transform:translateX(6px)}
+.tl-item::before{content:"";position:absolute;left:-33px;top:24px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--indigo);box-shadow:0 0 0 4px var(--paper)}
+.tl-item .yr{font-family:var(--mono);font-size:11.5px;color:var(--magenta);letter-spacing:.5px;font-weight:500}
+.tl-item h4{font-family:var(--display);font-size:19px;font-weight:700;margin:5px 0}
+.tl-item .org{color:var(--ink-soft);font-size:14px}
+.tl-item .desc{color:var(--ink-dim);font-size:13.8px;margin-top:8px}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;position:relative;overflow:hidden;transition:.3s;box-shadow:0 16px 40px -26px rgba(70,64,52,.5)}
+.proj::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--indigo),var(--magenta),var(--amber2))}
+.proj:hover{transform:translateY(-8px);box-shadow:0 34px 60px -26px rgba(70,64,52,.6)}
+.proj .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.proj h4{font-family:var(--display);font-size:19px;font-weight:700;line-height:1.2;flex:1}
+.proj .venue{font-family:var(--mono);font-size:10.5px;color:#fff;background:linear-gradient(120deg,var(--violet),var(--magenta));padding:5px 10px;border-radius:20px;white-space:nowrap;align-self:flex-start}
+.proj .stack{font-family:var(--mono);font-size:11px;color:var(--indigo);margin-bottom:14px;letter-spacing:.3px}
+.proj p{color:var(--ink-soft);font-size:14px;line-height:1.65}
+.proj .metrics{display:flex;gap:20px;margin-top:18px;flex-wrap:wrap}
+.proj .metrics .m{font-family:var(--display);font-size:22px;font-weight:800;color:var(--teal)}
+.proj .metrics .ml{font-family:var(--mono);font-size:10px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.5px}
+.featured{grid-column:1/-1;background:linear-gradient(135deg,#fff,#f5efe2)}
+.featured .badge{position:absolute;top:20px;right:20px;font-family:var(--mono);font-size:10px;color:#fff;background:var(--magenta);padding:5px 12px;border-radius:20px;font-weight:600;letter-spacing:1px}
+.pat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.patent{background:linear-gradient(135deg,#fff,#fff6e6);border:1px solid #f0e2c0;border-radius:22px;padding:28px;transition:.3s;box-shadow:0 16px 40px -26px rgba(200,150,45,.6)}
+.patent:hover{transform:translateY(-6px);box-shadow:0 30px 56px -26px rgba(200,150,45,.7)}
+.patent .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px;color:#fff;background:linear-gradient(135deg,var(--amber2),var(--magenta));box-shadow:0 10px 22px -8px rgba(200,150,45,.7)}
+.patent h4{font-family:var(--display);font-size:19px;font-weight:700;margin-bottom:6px}
+.patent .appno{font-family:var(--mono);font-size:11px;color:var(--amber2);margin-bottom:12px;font-weight:500}
+.patent p{color:var(--ink-soft);font-size:14px}
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ach{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:.3s;box-shadow:0 14px 36px -24px rgba(70,62,50,.5)}
+.ach:hover{transform:translateY(-7px) rotate(-1deg);box-shadow:0 28px 50px -24px rgba(70,62,50,.6)}
+.ach .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:16px;background:linear-gradient(135deg,#f1ebdd,#f7eecb)}
+.ach h4{font-family:var(--display);font-size:17px;font-weight:700;line-height:1.25;margin-bottom:6px}
+.ach .yr{font-family:var(--mono);font-size:11px;color:var(--violet);margin-bottom:8px;font-weight:500}
+.ach p{color:var(--ink-soft);font-size:13.4px}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cert{display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:.25s;box-shadow:0 10px 26px -22px rgba(70,64,52,.5)}
+.cert:hover{transform:translateX(5px);border-color:var(--teal)}
+.cert .v{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--amber2));display:grid;place-items:center;color:#fff;flex-shrink:0}
+.cert b{font-size:13.5px;display:block;font-weight:600}
+.cert span{font-family:var(--mono);font-size:10.5px;color:var(--ink-dim)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:46px;align-items:start}
+.contact-intro p{color:var(--ink-soft);font-size:16.5px;margin-bottom:24px}
+.contact-list a{display:flex;align-items:center;gap:14px;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-bottom:12px;transition:.25s;font-size:14.5px;box-shadow:0 10px 26px -22px rgba(70,64,52,.5)}
+.contact-list a:hover{transform:translateX(6px);border-color:var(--indigo)}
+.contact-list .ic{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--indigo),var(--violet));display:grid;place-items:center;color:#fff;flex-shrink:0}
+.contact-list span{font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);display:block;letter-spacing:.5px}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow)}
+.fld{margin-bottom:18px}
+.fld label{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:8px}
+.fld input,.fld textarea{width:100%;background:var(--paper-2);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);font-family:var(--body);font-size:14.5px;transition:.25s;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 4px rgba(70,64,52,.12);background:#fff}
+.form-status{font-family:var(--mono);font-size:12.5px;margin-top:14px;min-height:18px}
+.form-status.ok{color:var(--teal)}.form-status.err{color:var(--magenta)}.form-status.info{color:var(--indigo)}
+footer{padding:48px 0 70px;border-top:1px solid var(--line);text-align:center;position:relative;z-index:2;margin-top:40px}
+footer p{font-family:var(--mono);font-size:12.5px;color:var(--ink-dim)}
+footer .sig{font-weight:600;background:linear-gradient(90deg,var(--indigo),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+#assistant{position:fixed;z-index:70;right:24px;bottom:24px;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.av-orb{width:66px;height:66px;border-radius:50%;cursor:pointer;position:relative;border:none;background:conic-gradient(from 0deg,var(--indigo),var(--magenta),var(--amber2),var(--teal),var(--indigo));box-shadow:0 14px 34px -8px rgba(176,131,40,.6);transition:transform .25s}
+.av-orb:hover{transform:scale(1.08)}
+.av-orb::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff}
+.av-orb .ring{position:absolute;inset:-6px;border:2px solid rgba(176,131,40,.5);border-radius:50%;animation:orbpulse 2.4s ease-out infinite}
+@keyframes orbpulse{0%{transform:scale(.9);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+.av-orb .face{position:absolute;inset:0;display:grid;place-items:center;z-index:2}
+.av-orb .bars{display:flex;gap:3px;align-items:flex-end;height:22px}
+.av-orb .bars i{width:3.5px;height:7px;background:linear-gradient(var(--indigo),var(--magenta));border-radius:3px;transition:height .12s}
+.av-label{position:absolute;bottom:-4px;right:-2px;font-family:var(--mono);font-size:8px;background:var(--amber2);color:#3a2700;padding:2px 6px;border-radius:7px;font-weight:600;z-index:3}
+.av-panel{width:350px;max-width:calc(100vw - 48px);background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 70px -18px rgba(70,64,52,.5);overflow:hidden;transform-origin:bottom right;transform:scale(.4) translateY(20px);opacity:0;pointer-events:none;transition:.32s cubic-bezier(.2,.8,.2,1)}
+.av-panel.open{transform:none;opacity:1;pointer-events:auto}
+.av-head{display:flex;align-items:center;gap:12px;padding:16px 18px;background:linear-gradient(120deg,var(--ink),var(--violet));color:#fff}
+.av-head .mini{width:40px;height:40px;border-radius:50%;flex-shrink:0;background:conic-gradient(from 0deg,#fff,#f0dca0,#fff3cf,#fff);position:relative}
+.av-head .mini::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--magenta)}
+.av-head b{font-family:var(--display);font-size:16px;font-weight:700;display:block}
+.av-head small{font-family:var(--mono);font-size:10px;opacity:.85}
+.av-head small::before{content:"● ";color:var(--amber2)}
+.av-head .x{margin-left:auto;background:rgba(255,255,255,.2);border:none;color:#fff;font-size:18px;cursor:pointer;line-height:1;width:28px;height:28px;border-radius:8px}
+.av-body{height:300px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--paper-2)}
+.av-body::-webkit-scrollbar{width:5px}.av-body::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.msg{font-size:13.5px;line-height:1.55;padding:11px 14px;border-radius:14px;max-width:90%}
+.msg.bot{background:#fff;border:1px solid var(--line);color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 6px 16px -12px rgba(70,64,52,.5)}
+.msg.user{background:linear-gradient(120deg,var(--ink),var(--violet));color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.suggestions{display:flex;flex-wrap:wrap;gap:7px;padding:12px 18px 4px;background:var(--paper-2)}
+.sugg{font-family:var(--mono);font-size:10.5px;background:#fff;border:1px solid rgba(70,64,52,.25);color:var(--indigo);padding:7px 11px;border-radius:20px;cursor:pointer;transition:.2s}
+.sugg:hover{background:var(--indigo);color:#fff}
+.av-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+.av-input input{flex:1;background:var(--paper-2);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--ink);font-family:var(--body);font-size:13px}
+.av-input input:focus{outline:none;border-color:var(--indigo)}
+.av-input button{background:linear-gradient(120deg,var(--indigo),var(--magenta));border:none;border-radius:12px;width:44px;display:grid;place-items:center;cursor:pointer;color:#fff;transition:.2s}
+.av-input button:hover{transform:scale(1.05)}
+.av-foot{display:flex;align-items:center;gap:8px;padding:10px 14px;font-family:var(--mono);font-size:10px;color:var(--ink-dim);background:#fff}
+.av-foot .tour{margin-left:auto;color:#fff;cursor:pointer;background:linear-gradient(120deg,var(--magenta),var(--amber2));padding:6px 12px;border-radius:8px;font-weight:500}
+.av-foot .tour:hover{transform:translateY(-1px)}
+.voice-toggle{cursor:pointer;display:flex;align-items:center;gap:5px}
+.voice-toggle.off{opacity:.45}
+@media(max-width:880px){
+  .nav-links,.nav-cta{display:none}.menu-btn{display:block}
+  .nav-links.mobile{display:flex;position:absolute;top:72px;left:24px;right:24px;flex-direction:column;background:#fff;padding:20px;border:1px solid var(--line);border-radius:18px;gap:16px;box-shadow:var(--shadow)}
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .die-wrap{max-width:320px;order:-1}
+  .skills-grid,.proj-grid,.pat-grid,.cert-grid{grid-template-columns:1fr}
+  .ach-grid{grid-template-columns:1fr 1fr}
+  .reveal.left,.reveal.right{transform:translateY(50px)}
+}
+@media(max-width:540px){.ach-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.reveal{transition:opacity .4s!important;transform:none!important;filter:none!important}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="bg-fx"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div>
+<div class="grid-fx"></div>
+<canvas id="circuit"></canvas>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="chip"><span></span><span></span></span> <span>R<b>K</b>&nbsp;Janamanchi</span></div>
+    <div class="nav-links" id="navlinks">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Research</a>
+      <a href="#patents">Patents</a><a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Get in touch ↗</a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </div>
+</nav>
+
+<div class="wrap">
+<header class="hero" id="top">
+  <div class="hero-grid">
+    <div>
+      <span class="pill reveal up"><span class="dot"></span> VLSI Design Engineer · RTL-to-GDSII</span>
+      <h1 class="reveal up d1">Rathna Koushal<br><span class="grad">Janamanchi</span></h1>
+      <div class="role reveal up d2" id="roleText"></div>
+      <p class="lead reveal up d3">From device physics to silicon sign-off — I design low-power digital ASICs and SoCs, hands-on across Verilog, OpenLANE, HSPICE, and Synopsys Sentaurus TCAD. Samsung Fellow · 4 IEEE publications · 2 filed patents.</p>
+      <div class="hero-cta reveal up d4">
+        <a href="#projects" class="btn btn-primary">View my work →</a>
+        <a href="#" class="btn btn-ghost" id="meetAvatar">🤖 Meet my AI guide</a>
+      </div>
+      <div class="hero-stats reveal up d5">
+        <div class="stat"><div class="num" id="c-cgpa">0</div><div class="lbl">CGPA / 10</div></div>
+        <div class="stat"><div class="num" id="c-pub">0</div><div class="lbl">IEEE Papers</div></div>
+        <div class="stat"><div class="num" id="c-pat">0</div><div class="lbl">Patents</div></div>
+        <div class="stat"><div class="num" id="c-best">0</div><div class="lbl">Best Paper</div></div>
+      </div>
+    </div>
+    <div class="die-wrap reveal zoom d2">
+      <div class="die-rings"></div><div class="die-rings r2"></div>
+      <div class="die" id="die"><div class="scan"></div><div class="core"></div></div>
+      <span class="die-badge t">100% DRC clean</span>
+      <span class="die-badge b">&lt;100 mW</span>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="sec-head">
+    <div class="sec-kicker reveal up"><span class="idx">01</span> Profile</div>
+    <h2 class="sec-title reveal up d1">Engineering silicon, <em>end&nbsp;to&nbsp;end</em></h2>
+    <button class="ask-btn reveal up d2" data-topic="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h8M8 8h8M8 16h5"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg> Have my AI explain this</button>
+  </div>
+  <div class="about-grid">
+    <div class="reveal left">
+      <p>I'm a pre-final year <b>B.Tech ECE (VLSI Design)</b> student at SR University, Warangal, sitting in the <b>top 3% of my batch with a 9.564 CGPA</b>. I work across the full stack of chip design — from <b>nanoscale device modeling</b> in TCAD up through <b>RTL design and RTL-to-GDSII physical implementation</b>.</p>
+      <p>My focus areas are <b>digital ASIC design, SoC physical design, and low-power IC design</b>. I've been selected as a <b>Samsung Fellow (Grade II)</b> in the IISc / Synopsys ISWDP program, completed research internships at <b>IIT Hyderabad and NIT Warangal</b>, and earned a <b>Best Paper Award at IEEE ICDCS 2026</b>.</p>
+      <p>I'm currently seeking <b>entry-level VLSI roles</b> where I can take designs from concept to clean sign-off.</p>
+    </div>
+    <div class="about-card reveal right d1">
+      <h4>// quick facts</h4>
+      <div class="kv"><span>Degree</span><b>B.Tech ECE — VLSI</b></div>
+      <div class="kv"><span>Institute</span><b>SR University, Warangal</b></div>
+      <div class="kv"><span>CGPA</span><b>9.564 / 10 (Top 3%)</b></div>
+      <div class="kv"><span>Class XII</span><b>85.3% — Narayana Jr.</b></div>
+      <div class="kv"><span>Class X</span><b>10.0 GPA — St. Anthony's</b></div>
+      <div class="kv"><span>Fellowship</span><b>Samsung Grade II · ISWDP</b></div>
+      <div class="kv"><span>Location</span><b>Warangal, Telangana, IN</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sec-head">
+    <div class="sec-kicker reveal up"><span class="idx">02</span> Toolbox</div>
+    <h2 class="sec-title reveal up d1">Core <em>competencies</em></h2>
+    <button class="ask-btn reveal up d2" data-topic="skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h8M8 8h8M8 16h5"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg> Have my AI explain this</button>
+  </div>
+  <div class="skills-grid" id="skillsGrid"></div>
+</section>
+
+<section id="projects">
+  <div class="sec-head">
+    <div class="sec-kicker reveal up"><span class="idx">03</span> Research &amp; Projects</div>
+    <h2 class="sec-title reveal up d1">Selected <em>work</em></h2>
+    <button class="ask-btn reveal up d2" data-topic="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h8M8 8h8M8 16h5"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg> Have my AI explain this</button>
+  </div>
+  <div class="proj-grid" id="projGrid"></div>
+</section>
+
+<section id="patents">
+  <div class="sec-head">
+    <div class="sec-kicker reveal up"><span class="idx">04</span> Intellectual Property</div>
+    <h2 class="sec-title reveal up d1">Patents <em>filed</em></h2>
+    <button class="ask-btn reveal up d2" data-topic="patents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h8M8 8h8M8 16h5"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg> Have my AI explain this</button>
+  </div>
+  <div class="pat-grid" id="patGrid"></div>
+</section>
+
+<section id="experience">
+  <div class="sec-head">
+    <div class="sec-kicker reveal up"><span class="idx">05</span> Research Internships</div>
+    <h2 class="sec-title reveal up d1">Where I've <em>worked</em></h2>
+    <button class="ask-btn reveal up d2" data-topic="experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h8M8 8h8M8 16h5"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg> Have my AI explain this</button>
+  </div>
+  <div class="timeline" id="expTimeline"></div>
+</section>
+
+<section id="awards">
+  <div class="sec-head">
+    <div class="sec-kicker reveal up"><span class="idx">06</span> Recognition &amp; Leadership</div>
+    <h2 class="sec-title reveal up d1"><em>Achievements</em></h2>
+    <button class="ask-btn reveal up d2" data-topic="awards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h8M8 8h8M8 16h5"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg> Have my AI explain this</button>
+  </div>
+  <div class="ach-grid" id="achGrid"></div>
+</section>
+
+<section id="certs">
+  <div class="sec-head">
+    <div class="sec-kicker reveal up"><span class="idx">07</span> Credentials</div>
+    <h2 class="sec-title reveal up d1"><em>Certifications</em></h2>
+  </div>
+  <div class="cert-grid" id="certGrid"></div>
+</section>
+
+<section id="contact">
+  <div class="sec-head">
+    <div class="sec-kicker reveal up"><span class="idx">08</span> Get in touch</div>
+    <h2 class="sec-title reveal up d1">Let's build <em>something</em></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-intro reveal left">
+      <p>Open to entry-level VLSI roles in digital ASIC design, SoC physical design, and low-power IC design. Drop a message — it routes straight to my inbox.</p>
+      <div class="contact-list">
+        <a href="mailto:koushaljanamanchi2525@gmail.com"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span><div><span>EMAIL</span>koushaljanamanchi2525@gmail.com</div></a>
+        <a href="tel:+919398477594"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z"/></svg></span><div><span>PHONE</span>+91 93984 77594</div></a>
+        <a href="https://linkedin.com/in/rathna-koushal-janamanchi" target="_blank" rel="noopener"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></span><div><span>LINKEDIN</span>rathna-koushal-janamanchi</div></a>
+        <a href="https://github.com/RathnakoushalJanamanchi" target="_blank" rel="noopener"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg></span><div><span>GITHUB</span>RathnakoushalJanamanchi</div></a>
+      </div>
+    </div>
+    <form id="contactForm" class="reveal right d1" novalidate>
+      <div class="fld"><label>Your name</label><input type="text" name="name" placeholder="Jane Doe" required></div>
+      <div class="fld"><label>Email</label><input type="email" name="email" placeholder="jane@company.com" required></div>
+      <div class="fld"><label>Company / role <span style="opacity:.5">(optional)</span></label><input type="text" name="company" placeholder="ACME Semiconductors"></div>
+      <div class="fld"><label>Message</label><textarea name="message" rows="4" placeholder="Hi Koushal, we'd love to talk about an internship opportunity..." required></textarea></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" id="sendBtn">Send message →</button>
+      <div class="form-status" id="formStatus"></div>
+    </form>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Designed &amp; built with care · <span class="sig">Rathna Koushal Janamanchi</span> · VLSI Design Engineer</p>
+    <p style="margin-top:8px;opacity:.7">RTL-to-GDSII · Low-Power IC · SoC Physical Design</p>
+  </div>
+</footer>
+
+<div id="assistant">
+  <div class="av-panel" id="avPanel">
+    <div class="av-head">
+      <div class="mini"></div>
+      <div><b>SiliconGuide</b><small>online · Koushal's AI assistant</small></div>
+      <button class="x" id="avClose">×</button>
+    </div>
+    <div class="av-body" id="avBody"></div>
+    <div class="suggestions" id="avSuggest"></div>
+    <div class="av-input"><input type="text" id="avInput" placeholder="Ask about Koushal's work…"><button id="avSend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
+    <div class="av-foot"><span class="voice-toggle" id="voiceToggle">🔊 voice on</span><span class="tour" id="tourBtn">▶ Guided tour</span></div>
+  </div>
+  <button class="av-orb" id="avOrb" title="Talk to Koushal's AI guide">
+    <span class="ring"></span>
+    <span class="face"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="av-label">AI</span>
+  </button>
+</div>
+
+<script>
+/* =========================================================
+   Rathna Koushal Janamanchi — Portfolio logic (bright build)
+   ========================================================= */
+const CONTACT_ENDPOINT = ""; // set to your deployed backend, e.g. "https://your-app.onrender.com/api/contact"
+const OWNER_EMAIL = "koushaljanamanchi2525@gmail.com";
+
+/* ---------- CV DATA ---------- */
+const DATA = {
+  skills: [
+    { cat: "HDLs & Languages", ic: "&lt;/&gt;", grad: "var(--indigo),var(--violet)", items: ["Verilog", "Python", "C", "MATLAB", "Tcl / EDA scripting"] },
+    { cat: "EDA & CAD Tools", ic: "⚙", grad: "var(--magenta),var(--amber2)", items: ["OpenLANE (RTL→GDSII)", "HSPICE", "Sentaurus TCAD", "LTspice", "NI LabVIEW", "MBP Builder"] },
+    { cat: "Design Domains", ic: "▦", grad: "var(--violet),var(--ink)", items: ["Digital ASIC / SoC", "RTL-to-GDSII Flow", "CMOS / FinFET IC", "Low-Power Design", "Analog & ADC/DAC", "RISC-V", "DFT Basics", "Embedded Systems"] },
+    { cat: "Technical Concepts", ic: "✦", grad: "var(--teal),var(--amber2)", items: ["SoC Architecture", "Nanoscale Device Modeling", "Timing Analysis", "Thin Film Deposition", "MRAM", "DSP", "Process Variation"] }
+  ],
+  projects: [
+    { featured: true, title: "Heterogeneous 4-Core RISC-V Processor with Perceptron-Guided Workload Migration", venue: "OpenLANE · Verilog", stack: "RTL-to-GDSII · Sky130A · Clock Tree Synthesis · Power Domains",
+      desc: "Executed the complete RTL-to-GDSII flow in OpenLANE to a 100% DRC/LVS-clean sign-off. Implemented clock tree synthesis and power-domain partitioning with under 5% clock skew, and used a perceptron-guided workload migration engine across heterogeneous cores to hold a sub-100 mW active power budget — a validated physical layout targeting autonomous SoC workloads.",
+      metrics: [["100%", "DRC/LVS clean"], ["<5%", "Clock skew"], ["<100mW", "Active power"]] },
+    { title: "Cross-Coupled Dynamic Voltage Comparator", venue: "ICCCNT · IIT Indore", stack: "HSPICE · 16 nm CMOS · Analog IC",
+      desc: "A 21-transistor cross-coupled dynamic voltage comparator in 16 nm CMOS — 22% faster regeneration and 21% lower energy-delay product than prior literature, with a minimum delay of 27.26 ps at 1.1 V / 300 K. Built for high-speed ADC/DAC front-ends.",
+      metrics: [["22%", "Faster regen"], ["27.26ps", "Min delay"]] },
+    { title: "Nanoscale Baugh-Wooley Multiplier — Reliability Study", venue: "IEEE DevIC", stack: "HSPICE · 16 nm PTM · Dynamic CMOS",
+      desc: "A 4×4-bit Baugh-Wooley multiplier in dynamic CMOS (~546 transistors, 15 dynamic full adders). Characterized delay, power and short-circuit power across 0.7–1.2 V and 27–107 °C, hitting an 18 ps minimum propagation delay at 1.0 V / 27 °C — reliability benchmarks for DSP and CPU arithmetic units.",
+      metrics: [["18ps", "Min delay"], ["546", "Transistors"]] },
+    { title: "Race-Reduced Data Flip-Flop under Wide Thermal Variation", venue: "IATMSI-IIIG", stack: "HSPICE · 16 nm PTM · Timing & DFT",
+      desc: "Characterized a dynamic master-slave Race-Reduced Flip-Flop across 0.7–0.9 V and 27–107 °C. Confirmed reliable super-threshold operation from 0.7 V up, with propagation delay drifting only 0.395% over an 80 °C sweep — validating it for DFT scan-chain insertion in automotive-grade SoCs.",
+      metrics: [["0.395%", "Delay drift/80°C"], ["0.7V", "Min Vdd"]] },
+    { title: "16 nm FinFET CMOS Schmitt Trigger — Thermal Dynamics 🏆", venue: "IEEE ICDCS 2026 · Best Paper", stack: "HSPICE · 16 nm FinFET",
+      desc: "Investigated three Schmitt-trigger topologies (8T-CTST, 10T-CST, classical 6T-CST) in 16 nm FinFET, sweeping 0.5–1.0 V, 100 MHz–2 GHz and 27–107 °C. Discovered an inverse-temperature-delay effect in the 8T-CTST at 0.5 V and confirmed all three viable for IoT edge use. Best Paper from 100+ submissions.",
+      metrics: [["🏆", "Best Paper"], ["3", "Topologies"]] },
+    { title: "RTL Building Blocks — SRAM · ALU · FIFO · FSM", venue: "Verilog", stack: "Verilog · Functional Verification",
+      desc: "A 32-bit SRAM (read/write control + storage), a structural 4-bit ALU, a synchronous FIFO with full/empty flag logic for safe clock-domain transfer, and an FSM traffic-light controller with a clock divider — each fully simulated for functional correctness.",
+      metrics: [["32-bit", "SRAM"], ["4", "Core blocks"]] }
+  ],
+  patents: [
+    { title: "Hybrid Carbon Nanotube & CMOS VLSI Processor", appno: "Appl. No. 202541046950 · CNT-FET", desc: "A hybrid CNT-FET / CMOS processor architecture that co-optimizes transistor-level leakage paths to cut leakage power by over 50% versus an all-CMOS reference — targeting next-gen low-power SoCs and mobile processors." },
+    { title: "PicoFET — Ultra Low-Power VLSI Device", appno: "Appl. No. 202541046948 · Low-Power IC", desc: "A novel PicoFET device architecture for sub-0.3 V operation, achieving roughly 60% lower static power than a standard planar MOSFET — enabling ultra-low-power IoT and wearable IC applications." }
+  ],
+  experience: [
+    { yr: "IIT Hyderabad · Dept. of MSME", title: "Research Intern — MRAM Device Characterization", org: "Guide: Dr. Chandrasekhar Murapaka, Associate Professor", desc: "Characterized 25+ Permalloy thin-film device variants via VSM and MOKE magnetometry, identifying 2 geometries with coercivity below 5 Oe and squareness ratio above 0.9 — qualifying them for sub-10 ns switching in spin-torque MRAM arrays." },
+    { yr: "NIT Warangal · Dept. of CSE", title: "Research Intern — Deep Learning Model Development", org: "Guide: Dr. Ilaiah Kavati, Assistant Professor Gr.-I", desc: "Contributed to a quantum-memory attention network, writing 2,000+ lines of Python (PyTorch / NumPy) and achieving ~12% accuracy improvement over the LSTM baseline on temporal sequence classification benchmarks." }
+  ],
+  achievements: [
+    { ic: "🏆", yr: "2026", title: "Best Paper — 8th IEEE ICDCS", desc: "Selected from 100+ submissions for 16 nm FinFET Schmitt trigger thermal-dynamics research (Karunya University)." },
+    { ic: "🎓", yr: "2025", title: "Samsung Fellowship Grade II", desc: "1 of ~30 fellows nationally in the IISc / Synopsys / Samsung SSIR ISWDP program — 120+ hours of industry EDA & SoC training." },
+    { ic: "👥", yr: "2024–25", title: "President, ECE Core Committee", desc: "Led a 12-member committee; ran an 80+ participant Hardware Hackathon and a 150+ attendee DRDO-sponsored National Semiconductor Seminar." },
+    { ic: "🛠️", yr: "SRU", title: "Organizer, VLSI Winter Internship", desc: "Designed a 2-week hands-on VLSI design internship, delivering EDA tool training to 50+ students across 4 batches." },
+    { ic: "🚀", yr: "2024", title: "Zonalist, EUREKA'24 — IIT Bombay", desc: "Ranked in the top zone among 10,000+ participants in E-Cell IIT Bombay's flagship competition." },
+    { ic: "🥈", yr: "2023", title: "1st Runner-Up — University Hackathon", desc: "2nd place out of 30+ teams in a 24-hour software hackathon." }
+  ],
+  certs: [
+    { name: "VLSI for Beginners", by: "NIELIT Calicut" }, { name: "VLSI System on Chip Design", by: "Maven Silicon" },
+    { name: "RISC-V RV32I Base ISA", by: "Maven Silicon" }, { name: "Embedded Systems Design", by: "Maven Silicon" },
+    { name: "Basic Static Timing Analysis", by: "Cadence" }, { name: "Introduction to EDA Tools", by: "Cadence" },
+    { name: "Digital IC Design", by: "Cadence" }, { name: "RTL-GDSII Workflow", by: "Cadence" }, { name: "Verilog Language & Applications", by: "Cadence" }
+  ]
+};
+
+const $ = (s, p = document) => p.querySelector(s);
+const $$ = (s, p = document) => [...p.querySelectorAll(s)];
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+
+/* ---------- RENDER ---------- */
+function render() {
+  const sg = $("#skillsGrid");
+  DATA.skills.forEach((s, i) => {
+    const dir = i % 2 ? "right" : "left";
+    const card = el("div", `skill-cat reveal ${dir} d${(i % 2) + 1}`);
+    card.innerHTML = `<h4><span class="dot" style="background:linear-gradient(135deg,${s.grad})">${s.ic}</span>${s.cat}</h4><div class="chips">${s.items.map(x => `<span class="chip-s">${x}</span>`).join("")}</div>`;
+    sg.appendChild(card);
+  });
+  const pg = $("#projGrid");
+  DATA.projects.forEach((p, i) => {
+    const card = el("div", `proj reveal ${i % 2 ? "right" : "left"} d${(i % 2) + 1}${p.featured ? " featured up" : ""}`);
+    card.innerHTML = `${p.featured ? '<span class="badge">FEATURED</span>' : ''}
+      <div class="top"><h4>${p.title}</h4><span class="venue">${p.venue}</span></div>
+      <div class="stack">${p.stack}</div><p>${p.desc}</p>
+      <div class="metrics">${p.metrics.map(m => `<div><div class="m">${m[0]}</div><div class="ml">${m[1]}</div></div>`).join("")}</div>`;
+    pg.appendChild(card);
+  });
+  const patg = $("#patGrid");
+  DATA.patents.forEach((p, i) => {
+    const card = el("div", `patent reveal ${i % 2 ? "right" : "left"} d${i + 1}`);
+    card.innerHTML = `<div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 7v6c0 5 3.4 8.5 8 9 4.6-.5 8-4 8-9V7l-8-5z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <h4>${p.title}</h4><div class="appno">${p.appno}</div><p>${p.desc}</p>`;
+    patg.appendChild(card);
+  });
+  const et = $("#expTimeline");
+  DATA.experience.forEach((e, i) => {
+    const item = el("div", `tl-item reveal left d${i + 1}`);
+    item.innerHTML = `<div class="yr">${e.yr}</div><h4>${e.title}</h4><div class="org">${e.org}</div><div class="desc">${e.desc}</div>`;
+    et.appendChild(item);
+  });
+  const ag = $("#achGrid");
+  DATA.achievements.forEach((a, i) => {
+    const card = el("div", `ach reveal zoom d${(i % 3) + 1}`);
+    card.innerHTML = `<div class="ic">${a.ic}</div><div class="yr">${a.yr}</div><h4>${a.title}</h4><p>${a.desc}</p>`;
+    ag.appendChild(card);
+  });
+  const cg = $("#certGrid");
+  DATA.certs.forEach((c, i) => {
+    const card = el("div", `cert reveal up d${(i % 3) + 1}`);
+    card.innerHTML = `<div class="v"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></div><div><b>${c.name}</b><span>${c.by}</span></div>`;
+    cg.appendChild(card);
+  });
+}
+
+/* ---------- BRIGHT CIRCUIT CANVAS ---------- */
+function circuitBG() {
+  const cv = $("#circuit"), ctx = cv.getContext("2d");
+  let w, h, nodes = [], pulses = [];
+  function resize() { w = cv.width = innerWidth; h = cv.height = innerHeight; build(); }
+  function build() {
+    nodes = [];
+    const cols = Math.ceil(w / 130), rows = Math.ceil(h / 130);
+    for (let i = 0; i <= cols; i++) for (let j = 0; j <= rows; j++)
+      if (Math.random() > 0.5) nodes.push({ x: i * 130 + (Math.random() * 40 - 20), y: j * 130 + (Math.random() * 40 - 20) });
+  }
+  const neighbors = n => nodes.filter(m => m !== n && Math.abs(m.x - n.x) + Math.abs(m.y - n.y) < 170);
+  function spawn() {
+    if (pulses.length > 22 || !nodes.length) return;
+    const a = nodes[(Math.random() * nodes.length) | 0], nb = neighbors(a); if (!nb.length) return;
+    const b = nb[(Math.random() * nb.length) | 0];
+    const cols = ["116,128,143", "207,154,44", "232,187,69", "185,137,42"];
+    pulses.push({ a, b, t: 0, sp: 0.005 + Math.random() * 0.009, c: cols[(Math.random() * cols.length) | 0] });
+  }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.lineWidth = 1;
+    nodes.forEach(n => neighbors(n).forEach(m => {
+      if (n.x < m.x || (n.x === m.x && n.y < m.y)) {
+        ctx.strokeStyle = "rgba(70,64,52,0.06)";
+        ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
+      }
+    }));
+    nodes.forEach(n => { ctx.fillStyle = "rgba(70,64,52,0.16)"; ctx.fillRect(n.x - 1.3, n.y - 1.3, 2.6, 2.6); });
+    pulses.forEach((p, i) => {
+      p.t += p.sp; if (p.t >= 1) { pulses.splice(i, 1); return; }
+      const midx = p.b.x, midy = p.a.y; let x, y;
+      if (p.t < 0.5) { x = p.a.x + (midx - p.a.x) * (p.t * 2); y = midy; }
+      else { x = midx; y = midy + (p.b.y - midy) * ((p.t - 0.5) * 2); }
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 8);
+      g.addColorStop(0, `rgba(${p.c},0.85)`); g.addColorStop(1, `rgba(${p.c},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 8, 0, 7); ctx.fill();
+    });
+    if (Math.random() > 0.8) spawn();
+    requestAnimationFrame(draw);
+  }
+  addEventListener("resize", resize); resize(); draw();
+  const die = $("#die");
+  for (let i = 0; i < 16; i++) {
+    const pad = el("span", "pad"), side = i % 4, off = 8 + (i >> 2) * 26 + 14;
+    if (side === 0) { pad.style.top = "8px"; pad.style.left = off + "px"; }
+    if (side === 1) { pad.style.bottom = "8px"; pad.style.left = off + "px"; }
+    if (side === 2) { pad.style.left = "8px"; pad.style.top = off + "px"; }
+    if (side === 3) { pad.style.right = "8px"; pad.style.top = off + "px"; }
+    die.appendChild(pad);
+  }
+}
+
+/* ---------- MICRO-INTERACTIONS ---------- */
+function roleTyping() {
+  const roles = ["RTL-to-GDSII Physical Design", "Low-Power IC Design", "Digital ASIC & SoC Design", "Samsung Fellow · Grade II", "4× IEEE Author · 2 Patents"];
+  const node = $("#roleText"); let ri = 0, ci = 0, del = false;
+  (function tick() {
+    const word = roles[ri];
+    node.innerHTML = word.slice(0, ci) + '<span class="cursor">▋</span>';
+    if (!del && ci < word.length) ci++;
+    else if (del && ci > 0) ci--;
+    else if (!del && ci === word.length) { del = true; return setTimeout(tick, 1600); }
+    else { del = false; ri = (ri + 1) % roles.length; }
+    setTimeout(tick, del ? 35 : 70);
+  })();
+}
+
+function counters() {
+  const set = [["c-cgpa", 9.564, 1], ["c-pub", 4, 0], ["c-pat", 2, 0], ["c-best", 1, 0]]; let done = false;
+  const run = () => { if (done) return; done = true;
+    set.forEach(([id, target, dec]) => { let cur = 0; const step = target / 55, node = $("#" + id);
+      const t = setInterval(() => { cur += step; if (cur >= target) { cur = target; clearInterval(t); } node.textContent = cur.toFixed(dec); }, 22); }); };
+  new IntersectionObserver(e => { if (e[0].isIntersecting) run(); }, { threshold: .4 }).observe($(".hero-stats"));
+}
+
+function revealOnScroll() {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
+    { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
+  $$(".reveal").forEach(r => io.observe(r));
+}
+
+function scrollProgress() {
+  const bar = $("#progress"), nav = $("#nav");
+  const upd = () => {
+    const sc = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (max > 0 ? (sc / max) * 100 : 0) + "%";
+    nav.classList.toggle("scrolled", sc > 30);
+  };
+  addEventListener("scroll", upd, { passive: true }); upd();
+}
+
+function navBehavior() {
+  $("#menuBtn").onclick = () => $("#navlinks").classList.toggle("mobile");
+  $$("#navlinks a").forEach(a => a.onclick = () => $("#navlinks").classList.remove("mobile"));
+}
+
+/* ---------- AI ASSISTANT ---------- */
+const NARRATION = {
+  intro: "Hi! I'm SiliconGuide, Koushal's AI assistant. I can walk you through his work — from device physics all the way to silicon sign-off. Ask me anything, or hit the guided tour and I'll take you through the whole portfolio.",
+  about: "Koushal is a pre-final year B.Tech student in Electronics and Communication Engineering, specializing in VLSI Design at SR University, Warangal. He sits in the top 3 percent of his batch with a 9.564 CGPA. What makes him distinctive is range — he works across the entire chip design stack, from nanoscale device modeling in TCAD up through RTL design and full RTL-to-GDSII physical implementation. His focus areas are digital ASIC design, SoC physical design, and low-power IC design.",
+  skills: "On the tools side, Koushal designs in Verilog and scripts EDA flows in Tcl and Python. For physical design he uses OpenLANE for the full RTL-to-GDSII flow. For analog and device work he uses HSPICE, LTspice, and Synopsys Sentaurus TCAD. His design domains span CMOS and FinFET IC design, low-power design, RISC-V architecture, ADCs and DACs, and the fundamentals of design-for-test.",
+  projects: "His flagship project is a heterogeneous four-core RISC-V processor with a perceptron-guided workload migration engine. He took it through the complete RTL-to-GDSII flow in OpenLANE to a 100 percent DRC and LVS clean sign-off, with under 5 percent clock skew and a sub-100 milliwatt active power budget. Beyond that he has four peer-reviewed IEEE publications in analog and nanoscale circuits — a cross-coupled dynamic voltage comparator, a Baugh-Wooley multiplier reliability study, a race-reduced flip-flop, and a FinFET Schmitt trigger paper that won Best Paper at IEEE ICDCS 2026.",
+  patents: "Koushal has two patents on file. The first is a hybrid carbon-nanotube and CMOS VLSI processor that co-optimizes leakage paths to cut leakage power by over 50 percent versus an all-CMOS reference. The second, called PicoFET, is an ultra-low-power device architecture for sub-0.3 volt operation, delivering roughly 60 percent lower static power than a standard planar MOSFET — built for IoT and wearable applications.",
+  experience: "He's done two research internships. At IIT Hyderabad, in the Materials Science and Metallurgical Engineering department, he characterized over 25 Permalloy thin-film device variants using VSM and MOKE magnetometry, qualifying two geometries for sub-10 nanosecond switching in spin-torque MRAM arrays. At NIT Warangal, in Computer Science, he wrote over 2,000 lines of Python for a quantum memory attention network, beating the LSTM baseline by about 12 percent.",
+  awards: "Koushal earned Best Paper at the 8th IEEE ICDCS 2026, selected from over 100 submissions. He was chosen as a Samsung Fellow, Grade Two — one of around 30 fellows nationally in the IISc, Synopsys, and Samsung program. He served as President of the ECE Core Committee, leading a 12-member team that ran a hardware hackathon and a DRDO-sponsored national semiconductor seminar with 150-plus attendees. He was also a zonalist in EUREKA 2024 at IIT Bombay among more than 10,000 participants.",
+  contact: "If you'd like to reach Koushal, you can use the contact form right here — it sends a message straight to his inbox — or email him directly at koushal janamanchi 25 25 at gmail dot com. He's actively looking for entry-level VLSI roles."
+};
+const KB = [
+  { k: ["who", "about", "yourself", "koushal", "intro", "summary"], a: NARRATION.about },
+  { k: ["skill", "tool", "verilog", "openlane", "hspice", "tcad", "language", "eda", "tcl", "python", "competenc"], a: NARRATION.skills },
+  { k: ["project", "research", "risc", "processor", "comparator", "multiplier", "flip", "schmitt", "sram", "alu", "fifo", "work"], a: NARRATION.projects },
+  { k: ["patent", "cnt", "carbon", "nanotube", "picofet", "ip", "invention"], a: NARRATION.patents },
+  { k: ["intern", "experience", "iit", "nit", "mram", "permalloy", "hyderabad", "warangal", "guide", "deep learning"], a: NARRATION.experience },
+  { k: ["award", "best paper", "samsung", "fellow", "achievement", "leadership", "president", "eureka", "hackathon", "recognition", "honor"], a: NARRATION.awards },
+  { k: ["contact", "email", "reach", "hire", "phone", "linkedin", "github", "connect", "talk"], a: NARRATION.contact },
+  { k: ["cgpa", "gpa", "grade", "marks", "rank", "education", "study", "college", "university", "school"], a: "Koushal holds a 9.564 CGPA in his B.Tech ECE, placing him in the top 3 percent of his batch at SR University. He scored 85.3 percent in Class XII at Narayana Junior College and a perfect 10.0 GPA in Class X at St. Anthony's High School." },
+  { k: ["power", "low-power", "leakage", "energy"], a: "Low power is a recurring theme in Koushal's work. His RISC-V SoC holds a sub-100 milliwatt active budget. His CNT-CMOS patent cuts leakage by over 50 percent, and his PicoFET device targets roughly 60 percent lower static power for sub-0.3 volt operation." },
+  { k: ["gdsii", "gds", "physical design", "rtl", "flow", "sign-off", "signoff", "drc", "lvs", "clock", "skew"], a: "Koushal has run the complete RTL-to-GDSII flow in OpenLANE on his heterogeneous RISC-V processor, reaching a 100 percent DRC and LVS clean sign-off with under 5 percent clock skew and proper power-domain partitioning." }
+];
+let voiceOn = true, currentVoice = null, opened = false;
+function pickVoice() {
+  const vs = speechSynthesis.getVoices();
+  currentVoice = vs.find(v => /en-IN/i.test(v.lang)) || vs.find(v => /Google US English/i.test(v.name)) || vs.find(v => /en-US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || vs[0] || null;
+}
+function speak(text) {
+  if (!voiceOn || !("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  if (currentVoice) u.voice = currentVoice; u.rate = 1.0; u.pitch = 1.02;
+  const orb = $("#avOrb"), bars = $$(".av-orb .bars i"); let anim;
+  u.onstart = () => { orb.classList.add("speaking"); anim = setInterval(() => bars.forEach(b => b.style.height = (5 + Math.random() * 17) + "px"), 110); };
+  u.onend = () => { orb.classList.remove("speaking"); clearInterval(anim); bars.forEach(b => b.style.height = "7px"); };
+  u.onerror = u.onend; speechSynthesis.speak(u);
+}
+function addMsg(text, who) { const b = $("#avBody"); b.appendChild(el("div", "msg " + who, text)); b.scrollTop = b.scrollHeight; }
+function botSay(text, sp = true) { addMsg(text, "bot"); if (sp) speak(text); }
+function answer(q) {
+  const ql = q.toLowerCase(); let best = null, score = 0;
+  KB.forEach(item => { let s = 0; item.k.forEach(kw => { if (ql.includes(kw)) s += kw.length > 4 ? 2 : 1; }); if (s > score) { score = s; best = item; } });
+  if (best && score > 0) return best.a;
+  if (/\b(hi|hello|hey|yo)\b/.test(ql)) return "Hello! Ask me about Koushal's projects, patents, skills, internships, or how to get in touch — or tap a suggestion below.";
+  if (/thank/.test(ql)) return "You're welcome! Feel free to reach out through the contact section — Koushal is open to VLSI opportunities.";
+  return "I can tell you about Koushal's RISC-V SoC project, his IEEE publications, his two patents, his internships at IIT Hyderabad and NIT Warangal, his Samsung Fellowship, or how to contact him. What would you like to know?";
+}
+const SUGGESTIONS = ["His RISC-V project", "Tell me about the patents", "What tools does he use?", "Internships", "How do I contact him?"];
+function loadSuggestions() {
+  const s = $("#avSuggest"); s.innerHTML = "";
+  SUGGESTIONS.forEach(text => { const b = el("span", "sugg", text); b.onclick = () => { addMsg(text, "user"); setTimeout(() => botSay(answer(text)), 250); }; s.appendChild(b); });
+}
+function openPanel(autoMsg) {
+  $("#avPanel").classList.add("open");
+  if (!opened) { opened = true; botSay(NARRATION.intro); loadSuggestions(); }
+  if (autoMsg) { addMsg(autoMsg.q, "user"); setTimeout(() => botSay(autoMsg.a), 300); }
+}
+function closePanel() { $("#avPanel").classList.remove("open"); speechSynthesis.cancel(); $("#avOrb").classList.remove("speaking"); }
+function guidedTour() {
+  const order = [["#about", "about"], ["#skills", "skills"], ["#projects", "projects"], ["#patents", "patents"], ["#experience", "experience"], ["#awards", "awards"], ["#contact", "contact"]];
+  const titles = { about: "Profile", skills: "Skills", projects: "Research & Projects", patents: "Patents", experience: "Internships", awards: "Achievements", contact: "Contact" };
+  let i = 0;
+  botSay("Starting the guided tour — I'll scroll through each section and explain it. " + NARRATION.about);
+  $("#about").scrollIntoView({ behavior: "smooth" });
+  (function next() {
+    i++; if (i >= order.length) { setTimeout(() => botSay("That's the full tour! Reach out anytime through the contact form. Thanks for visiting."), 11000); return; }
+    const [sel, key] = order[i];
+    setTimeout(() => { $(sel).scrollIntoView({ behavior: "smooth" }); addMsg("→ " + titles[key], "user"); botSay(NARRATION[key]); next(); }, 12500);
+  })();
+}
+function initAssistant() {
+  if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  $("#avOrb").onclick = () => $("#avPanel").classList.contains("open") ? closePanel() : openPanel();
+  $("#avClose").onclick = closePanel;
+  $("#meetAvatar").onclick = e => { e.preventDefault(); openPanel(); };
+  $("#tourBtn").onclick = guidedTour;
+  $("#voiceToggle").onclick = () => { voiceOn = !voiceOn; $("#voiceToggle").classList.toggle("off", !voiceOn); $("#voiceToggle").textContent = voiceOn ? "🔊 voice on" : "🔇 voice off"; if (!voiceOn) speechSynthesis.cancel(); };
+  const send = () => { const v = $("#avInput").value.trim(); if (!v) return; addMsg(v, "user"); $("#avInput").value = ""; setTimeout(() => botSay(answer(v)), 280); };
+  $("#avSend").onclick = send;
+  $("#avInput").addEventListener("keydown", e => { if (e.key === "Enter") send(); });
+  $$(".ask-btn").forEach(btn => btn.onclick = () => openPanel({ q: "Explain this section", a: NARRATION[btn.dataset.topic] }));
+}
+
+/* ---------- CONTACT ---------- */
+function initContact() {
+  const form = $("#contactForm"), status = $("#formStatus"), btn = $("#sendBtn");
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(form).entries());
+    if (!fd.name || !fd.email || !fd.message) { status.className = "form-status err"; status.textContent = "Please fill in name, email and message."; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fd.email)) { status.className = "form-status err"; status.textContent = "Please enter a valid email."; return; }
+    if (CONTACT_ENDPOINT) {
+      btn.disabled = true; btn.textContent = "Sending…"; status.className = "form-status info"; status.textContent = "Transmitting…";
+      try {
+        const r = await fetch(CONTACT_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(fd) });
+        if (!r.ok) throw new Error("bad");
+        status.className = "form-status ok"; status.textContent = "✓ Message sent — Koushal will get back to you soon!"; form.reset();
+      } catch { status.className = "form-status err"; status.textContent = "Server unreachable — opening your email app as a fallback…"; setTimeout(() => mailto(fd), 800); }
+      finally { btn.disabled = false; btn.textContent = "Send message →"; }
+    } else {
+      status.className = "form-status info"; status.textContent = "Opening your email app… (deploy the included backend for one-click sending)"; mailto(fd);
+    }
+  });
+}
+function mailto(fd) {
+  const s = encodeURIComponent(`Portfolio contact from ${fd.name}${fd.company ? " (" + fd.company + ")" : ""}`);
+  const b = encodeURIComponent(`Name: ${fd.name}\nEmail: ${fd.email}\nCompany/Role: ${fd.company || "-"}\n\n${fd.message}`);
+  window.location.href = `mailto:${OWNER_EMAIL}?subject=${s}&body=${b}`;
+}
+
+/* ---------- BOOT ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  render();
+  circuitBG();
+  roleTyping();
+  counters();
+  revealOnScroll();
+  scrollProgress();
+  navBehavior();
+  initAssistant();
+  initContact();
+});
+
+</script>
+</body>
+</html>
